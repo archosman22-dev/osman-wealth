@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9f7"><meta name="description" content="Osman Wealth - إدارة أموالك واستثماراتك">
+<link rel="manifest" href="manifest.json">
+<title>Osman Wealth</title>
+<style>
+:root{--bg:#f5f7f5;--card:#fff;--ink:#18251e;--muted:#718078;--green:#217a4b;--pale:#e7f3eb;--red:#b84a52;--line:#e7ece8;--shadow:0 5px 22px #1c39200b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:88px}
+header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--green)}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+main{max-width:760px;margin:auto;padding:8px 16px 24px}.hero{background:linear-gradient(135deg,#173e2b,#28794b);color:white;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.hero .label{font-size:13px;color:#d5e9dc}.net{font-size:30px;font-weight:800;margin:8px 0 18px;direction:ltr;text-align:right}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero-stat{background:#ffffff19;border:1px solid #ffffff20;border-radius:14px;padding:11px}.hero-stat small{display:block;color:#d5e9dc;font-size:11px}.hero-stat b{font-size:17px;display:block;margin-top:4px}
+.section-title{font-weight:800;margin:22px 2px 12px;display:flex;justify-content:space-between;align-items:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.tile .ico{width:34px;height:34px;border-radius:11px;background:var(--pale);display:grid;place-items:center;font-size:17px;margin-bottom:10px}.tile small{color:var(--muted);font-size:12px}.tile b{display:block;font-size:18px;margin-top:4px;direction:ltr;text-align:right}.tile.red b{color:var(--red)}
+.actions{display:flex;gap:9px;margin-top:15px}.btn{border:0;border-radius:13px;padding:12px 15px;background:var(--green);color:white;font-weight:700;font-size:14px;min-height:44px}.btn.secondary{background:#edf3ef;color:var(--green)}.btn.danger{background:#faeeee;color:var(--red)}.btn.full{width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffef;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:4}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;gap:3px;align-items:center;min-width:56px;padding:5px}nav button strong{font-size:20px;font-weight:500}nav button.active{color:var(--green);font-weight:800}
+.view{display:none}.view.active{display:block}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.amount{direction:ltr;font-weight:750;white-space:nowrap}
+input,select,textarea{width:100%;border:1px solid #dce5de;border-radius:12px;padding:12px;background:#fff;font:inherit;font-size:14px;min-height:46px;color:var(--ink)}label{font-size:12px;color:var(--muted);display:block;margin:12px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .wide{grid-column:1/-1}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.pill{font-size:11px;border-radius:30px;padding:4px 8px;background:var(--pale);color:var(--green)}.muted{color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#toast{position:fixed;bottom:90px;left:16px;right:16px;background:#183d2b;color:white;padding:12px 16px;border-radius:12px;text-align:center;display:none;z-index:8}
+@media(min-width:650px){main{padding-top:18px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div><div class="brand">OSMAN <span>WEALTH</span></div><div class="sub">لوحة التحكم المالية الشخصية</div></div><span class="pill">نسخة أولية</span></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="label">صافي الثروة التقديري</div><div class="net" id="networth">0.00 EGP</div><div class="hero-grid"><div class="hero-stat"><small>إجمالي الأصول</small><b id="assets">0.00</b></div><div class="hero-stat"><small>إجمالي الالتزامات</small><b id="liabilities">0.00</b></div></div></div>
+ <div class="section-title">ملخص أموالك <span class="muted" style="font-size:11px;font-weight:400">EGP</span></div>
+ <div class="grid">
+  <div class="tile"><div class="ico">📈</div><small>الاستثمارات</small><b id="investments">0.00</b></div>
+  <div class="tile"><div class="ico">💵</div><small>الكاش والحسابات</small><b id="cash">0.00</b></div>
+  <div class="tile"><div class="ico">💳</div><small>مستحقات الكريديت</small><b id="credit">0.00</b></div>
+  <div class="tile"><div class="ico">🗓️</div><small>الأقساط المتبقية</small><b id="installments">0.00</b></div>
+  <div class="tile"><div class="ico">🤝</div><small>ديون لك</small><b id="owedToYou">0.00</b></div>
+  <div class="tile red"><div class="ico">⚠️</div><small>ديون عليك</small><b id="debts">0.00</b></div>
+ </div>
+ <div class="section-title">إجراءات سريعة</div><div class="actions"><button class="btn" onclick="openAdd()">＋ إضافة سجل</button><button class="btn secondary" onclick="showView('data')">إدارة البيانات</button></div>
+ <div class="section-title">آخر التحديثات</div><div class="panel" id="recent"><div class="empty">لسه مفيش بيانات. ابدأ بإضافة أول رصيد.</div></div>
+</section>
+<section id="data" class="view"><div class="section-title">كل البيانات <button class="btn" onclick="openAdd()">＋ إضافة</button></div><div class="toolbar"><select id="filter" onchange="renderList()"><option value="all">كل الأقسام</option><option>استثمارات</option><option>كاش</option><option>كريديت</option><option>أقساط</option><option>ديون لك</option><option>ديون عليك</option></select></div><div class="panel" id="records"></div></section>
+<section id="add" class="view"><div class="section-title">إضافة سجل مالي</div><div class="panel"><form id="entryForm"><label>القسم</label><select id="type" required><option>استثمارات</option><option>كاش</option><option>كريديت</option><option>أقساط</option><option>ديون لك</option><option>ديون عليك</option></select><label>الوصف</label><input id="name" placeholder="مثال: TMGH أو حساب البنك" required><div class="formgrid"><div><label>القيمة بالجنيه</label><input id="amount" type="number" min="0" step="0.01" required></div><div><label>التاريخ</label><input id="date" type="date" required></div></div><label>ملاحظات (اختياري)</label><textarea id="notes" rows="2" placeholder="تفاصيل إضافية"></textarea><div class="actions"><button class="btn full" type="submit">حفظ السجل</button></div></form></div></section>
+<section id="assistant" class="view"><div class="section-title">المساعد المالي</div><div class="panel"><div style="font-size:28px">🤖</div><h3>مساعد Osman Wealth</h3><p class="muted" style="font-size:13px;line-height:1.8">النسخة الحالية تحفظ بياناتك على هذا الجهاز فقط. يمكنك تصدير ملخص البيانات ومشاركته معي لتحليله. الربط المباشر الآمن مع ChatGPT سنضيفه في مرحلة لاحقة.</p><button class="btn full" onclick="exportJSON()">تصدير نسخة بيانات للتحليل</button><div style="height:10px"></div><button class="btn secondary full" onclick="document.getElementById('importFile').click()">استيراد نسخة احتياطية</button><input id="importFile" type="file" accept="application/json" hidden onchange="importJSON(event)"></div></section>
+<section id="settings" class="view"><div class="section-title">الإعدادات والنسخ الاحتياطي</div><div class="panel"><p class="muted" style="font-size:13px;line-height:1.8">البيانات محفوظة محليًا في متصفح هذا الجهاز. مسح بيانات المتصفح أو تغيير الجهاز قد يؤدي لفقدانها؛ احتفظ بنسخة احتياطية بانتظام.</p><button class="btn full" onclick="exportJSON()">تنزيل نسخة احتياطية JSON</button><div style="height:10px"></div><button class="btn secondary full" onclick="document.getElementById('csvFile').click()">استيراد CSV (قريبًا: استخدم JSON حاليًا)</button><input id="csvFile" type="file" hidden disabled></div></section>
+</main>
+<nav><button class="active" data-view="home" onclick="showView('home')"><strong>⌂</strong>الرئيسية</button><button data-view="data" onclick="showView('data')"><strong>▤</strong>السجلات</button><button data-view="add" onclick="showView('add')"><strong>＋</strong>إضافة</button><button data-view="assistant" onclick="showView('assistant')"><strong>✦</strong>المساعد</button><button data-view="settings" onclick="showView('settings')"><strong>⚙</strong>الإعدادات</button></nav>
+<div id="toast"></div>
+<script>
+const KEY='osman_wealth_records_v1';let records=[];
+try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){records=[]}
+const money=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='data')renderList();window.scrollTo(0,0)}
+function openAdd(){document.getElementById('entryForm').reset();document.getElementById('date').value=new Date().toISOString().slice(0,10);showView('add')}
+document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();records.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:type.value,name:name.value.trim(),amount:Number(amount.value),date:date.value,notes:notes.value});save();showView('home');toast('تم حفظ السجل على جهازك')});
+function sum(t){return records.filter(r=>r.type===t).reduce((a,r)=>a+Number(r.amount),0)}
+function render(){let inv=sum('استثمارات'),cashv=sum('كاش'),cred=sum('كريديت'),inst=sum('أقساط'),owed=sum('ديون لك'),debt=sum('ديون عليك');let assets=inv+cashv+owed,liabs=cred+inst+debt;document.getElementById('networth').textContent=money(assets-liabs)+' EGP';document.getElementById('assets').textContent=money(assets);document.getElementById('liabilities').textContent=money(liabs);[['investments',inv],['cash',cashv],['credit',cred],['installments',inst],['owedToYou',owed],['debts',debt]].forEach(([id,v])=>document.getElementById(id).textContent=money(v));document.getElementById('recent').innerHTML=records.length?records.slice(0,4).map(rowHTML).join(''):'<div class="empty">لسه مفيش بيانات. ابدأ بإضافة أول رصيد.</div>'; }
+function rowHTML(r){return `<div class="row"><div><b>${esc(r.name)}</b><small>${esc(r.type)} · ${esc(r.date||'')}</small></div><div class="amount">${money(r.amount)} EGP</div></div>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderList(){let f=document.getElementById('filter').value,arr=records.filter(r=>f==='all'||r.type===f);document.getElementById('records').innerHTML=arr.length?arr.map(r=>`<div class="row"><div style="min-width:0"><b>${esc(r.name)}</b><small>${esc(r.type)} · ${esc(r.date||'')}</small>${r.notes?`<small>${esc(r.notes)}</small>`:''}</div><div style="text-align:left"><div class="amount">${money(r.amount)}</div><button class="btn danger" style="padding:6px 10px;min-height:32px;margin-top:7px" onclick="removeRecord('${r.id}')">حذف</button></div></div>`).join(''):'<div class="empty">لا توجد سجلات في هذا القسم.</div>'}
+function removeRecord(id){if(confirm('متأكد من حذف هذا السجل؟')){records=records.filter(r=>r.id!==id);save();renderList();toast('تم الحذف')}}
+function exportJSON(){let blob=new Blob([JSON.stringify({app:'Osman Wealth',version:1,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='osman-wealth-backup.json';a.click();URL.revokeObjectURL(a.href);toast('تم تجهيز النسخة الاحتياطية')}
+function importJSON(ev){let f=ev.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result);let arr=Array.isArray(d)?d:d.records;if(!Array.isArray(arr))throw 0;if(confirm('سيتم استبدال السجلات الحالية. هل تريد المتابعة؟')){records=arr;save();toast('تم استيراد البيانات')}}catch(e){toast('ملف غير صالح')}ev.target.value=''};rd.readAsText(f)}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

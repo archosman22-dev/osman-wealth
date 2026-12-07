@@ -1,0 +1,12 @@
+{
+  "name": "Osman Wealth",
+  "short_name": "Wealth",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7f5",
+  "theme_color": "#217a4b",
+  "description": "إدارة الاستثمارات والسيولة والالتزامات المالية",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
