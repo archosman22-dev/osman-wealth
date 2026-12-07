@@ -11,7 +11,7 @@
 header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:800;letter-spacing:-.5px}.brand span{color:var(--green)}.sub{font-size:12px;color:var(--muted);margin-top:3px}
 main{max-width:760px;margin:auto;padding:8px 16px 24px}.hero{background:linear-gradient(135deg,#173e2b,#28794b);color:white;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
 .hero .label{font-size:13px;color:#d5e9dc}.net{font-size:30px;font-weight:800;margin:8px 0 18px;direction:ltr;text-align:right}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero-stat{background:#ffffff19;border:1px solid #ffffff20;border-radius:14px;padding:11px}.hero-stat small{display:block;color:#d5e9dc;font-size:11px}.hero-stat b{font-size:17px;display:block;margin-top:4px}
-.section-title{font-weight:800;margin:22px 2px 12px;display:flex;justify-content:space-between;align-items:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.tile .ico{width:34px;height:34px;border-radius:11px;background:var(--pale);display:grid;place-items:center;font-size:17px;margin-bottom:10px}.tile small{color:var(--muted);font-size:12px}.tile b{display:block;font-size:18px;margin-top:4px;direction:ltr;text-align:right}.tile.red b{color:var(--red)}
+.section-title{font-weight:800;margin:22px 2px 12px;display:flex;justify-content:space-between;align-items:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.tile{border:1px solid var(--line);width:100%;text-align:right;color:var(--ink);font:inherit;cursor:pointer}.tile:active{transform:scale(.99)}.tile .ico{width:34px;height:34px;border-radius:11px;background:var(--pale);display:grid;place-items:center;font-size:17px;margin-bottom:10px}.tile small{color:var(--muted);font-size:12px}.tile b{display:block;font-size:18px;margin-top:4px;direction:ltr;text-align:right}.tile.red b{color:var(--red)}
 .actions{display:flex;gap:9px;margin-top:15px}.btn{border:0;border-radius:13px;padding:12px 15px;background:var(--green);color:white;font-weight:700;font-size:14px;min-height:44px}.btn.secondary{background:#edf3ef;color:var(--green)}.btn.danger{background:#faeeee;color:var(--red)}.btn.full{width:100%}
 nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffef;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:4}
 nav button{border:0;background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;gap:3px;align-items:center;min-width:56px;padding:5px}nav button strong{font-size:20px;font-weight:500}nav button.active{color:var(--green);font-weight:800}
@@ -28,76 +28,151 @@ input,select,textarea{width:100%;border:1px solid #dce5de;border-radius:12px;pad
  <div class="hero"><div class="label">صافي الثروة التقديري</div><div class="net" id="networth">0.00 EGP</div><div class="hero-grid"><div class="hero-stat"><small>إجمالي الأصول</small><b id="assets">0.00</b></div><div class="hero-stat"><small>إجمالي الالتزامات</small><b id="liabilities">0.00</b></div></div></div>
  <div class="section-title">ملخص أموالك <span class="muted" style="font-size:11px;font-weight:400">EGP</span></div>
  <div class="grid">
-  <div class="tile"><div class="ico">📈</div><small>الاستثمارات</small><b id="investments">0.00</b></div>
-  <div class="tile"><div class="ico">💵</div><small>الكاش والحسابات</small><b id="cash">0.00</b></div>
-  <div class="tile"><div class="ico">💳</div><small>مستحقات الكريديت</small><b id="credit">0.00</b></div>
-  <div class="tile"><div class="ico">🗓️</div><small>الأقساط المتبقية</small><b id="installments">0.00</b></div>
-  <div class="tile"><div class="ico">🤝</div><small>ديون لك</small><b id="owedToYou">0.00</b></div>
-  <div class="tile red"><div class="ico">⚠️</div><small>ديون عليك</small><b id="debts">0.00</b></div>
+  <button class="tile" onclick="openSection('استثمارات')"><div class="ico">📈</div><small>الاستثمارات</small><b id="investments">0.00</b></button>
+  <button class="tile" onclick="openSection('كاش')"><div class="ico">💵</div><small>الكاش والحسابات</small><b id="cash">0.00</b></button>
+  <button class="tile" onclick="openSection('كريديت')"><div class="ico">💳</div><small>قيمة الكريديت</small><b id="credit">0.00</b></button>
+  <button class="tile" onclick="openSection('أقساط')"><div class="ico">🗓️</div><small>الأقساط المتبقية</small><b id="installments">0.00</b></button>
+  <button class="tile" onclick="openSection('ديون لك')"><div class="ico">🤝</div><small>ديون لك</small><b id="owedToYou">0.00</b></button>
+  <button class="tile red" onclick="openSection('ديون عليك')"><div class="ico">⚠️</div><small>ديون عليك</small><b id="debts">0.00</b></button>
  </div>
  <div class="section-title">إجراءات سريعة</div><div class="actions"><button class="btn" onclick="openAdd()">＋ إضافة سجل</button><button class="btn secondary" onclick="showView('data')">إدارة البيانات</button></div>
  <div class="section-title">آخر التحديثات</div><div class="panel" id="recent"><div class="empty">لسه مفيش بيانات. ابدأ بإضافة أول رصيد.</div></div>
 </section>
 <section id="data" class="view"><div class="section-title">كل البيانات <button class="btn" onclick="openAdd()">＋ إضافة</button></div><div class="toolbar"><select id="filter" onchange="renderList()"><option value="all">كل الأقسام</option><option>استثمارات</option><option>كاش</option><option>كريديت</option><option>أقساط</option><option>ديون لك</option><option>ديون عليك</option></select></div><div class="panel" id="records"></div></section>
-<section id="add" class="view"><div class="section-title" id="formTitle">إضافة سجل مالي</div><div class="panel"><form id="entryForm"><label>القسم</label><select id="type" required onchange="toggleInvestmentFields()"><option>استثمارات</option><option>كاش</option><option>كريديت</option><option>أقساط</option><option>ديون لك</option><option>ديون عليك</option></select><label>الوصف</label><input id="name" placeholder="مثال: TMGH أو حساب البنك" required><div class="formgrid"><div id="amountWrap"><label>القيمة بالجنيه</label><input id="amount" type="number" min="0" step="0.01" required></div><div><label>التاريخ</label><input id="date" type="date" required></div></div>
+<section id="add" class="view"><div class="section-title"><span id="formTitle">إضافة سجل مالي</span><button class="btn secondary" type="button" onclick="cancelEdit()">إلغاء</button></div><div class="panel"><form id="entryForm">
+<input id="recordId" type="hidden">
+<label>القسم</label><select id="type" required onchange="toggleFields()"><option>استثمارات</option><option>كاش</option><option>كريديت</option><option>أقساط</option><option>ديون لك</option><option>ديون عليك</option></select>
+<div id="generalFields"><label>الاسم / الوصف</label><input id="name" placeholder="اسم الأصل أو الجهة أو الحساب"></div>
+<div id="amountWrap"><label id="amountLabel">القيمة بالجنيه</label><input id="amount" type="number" min="0" step="0.01"></div>
+<div id="dateWrap"><label>التاريخ</label><input id="date" type="date"></div>
 <div id="investmentFields" style="display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:8px">
 <label>نوع الاستثمار</label><select id="assetType"><option>أسهم</option><option>صناديق استثمار</option><option>ذهب</option><option>استثمار خاص</option></select>
 <div class="formgrid"><div><label>اسم الأصل / الرمز</label><input id="assetName" placeholder="مثال: TMGH"></div><div><label>الكمية / الوحدات</label><input id="quantity" type="number" min="0" step="0.0001"></div><div><label>متوسط سعر الشراء</label><input id="avgPrice" type="number" min="0" step="0.0001"></div><div><label>السعر الحالي</label><input id="currentPrice" type="number" min="0" step="0.0001"></div></div>
-<p class="muted" style="font-size:11px;line-height:1.7">القيمة السوقية تُحسب تلقائيًا = الكمية × السعر الحالي. لو لم تدخل سعرًا حاليًا، أدخل القيمة يدويًا في خانة القيمة بالأعلى.</p>
+<div class="panel" style="margin-top:12px;background:#f7faf8;box-shadow:none"><small>معاينة فورية</small><div class="row"><span>القيمة السوقية</span><b id="previewMarket">0.00</b></div><div class="row"><span>تكلفة الشراء</span><b id="previewCost">0.00</b></div><div class="row"><span>ربح / خسارة</span><b id="previewPL">0.00</b></div></div></div>
+<div id="installmentFields" style="display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:8px">
+<label>نظام الأقساط</label><select id="installmentMode" onchange="toggleInstallmentMode()"><option value="equal">أقساط متساوية</option><option value="variable">أقساط متفاوتة</option></select>
+<div class="formgrid"><div><label>إجمالي قيمة القسط / العقد</label><input id="installmentTotal" type="number" min="0" step="0.01"></div><div><label>عدد الأشهر / الأقساط</label><input id="installmentMonths" type="number" min="1" step="1"></div><div><label>عدد الأقساط المدفوعة</label><input id="paidCount" type="number" min="0" step="1" value="0"></div><div><label>تاريخ أول قسط</label><input id="firstDueDate" type="date"></div></div>
+<div id="variableScheduleWrap" style="display:none"><label>جدول الأقساط المختلفة (كل سطر: التاريخ,القيمة)</label><textarea id="variableSchedule" rows="5" placeholder="2027-01-01,2500&#10;2027-02-01,3000"></textarea><small class="muted">أدخل سطرًا لكل قسط، بالتنسيق: YYYY-MM-DD,المبلغ</small></div>
+<div class="panel" style="margin-top:12px;background:#f7faf8;box-shadow:none"><div class="row"><span>إجمالي المدفوع</span><b id="paidTotalPreview">0.00</b></div><div class="row"><span>المتبقي</span><b id="remainingPreview">0.00</b></div></div>
 </div>
-<label>ملاحظات (اختياري)</label><textarea id="notes" rows="2" placeholder="تفاصيل إضافية"></textarea><div class="actions"><button class="btn full" id="submitBtn" type="submit">حفظ السجل</button><button class="btn secondary full" type="button" onclick="cancelEdit()" id="cancelEditBtn" style="display:none">إلغاء التعديل</button></div></form></div></section>
+<div id="debtFields" style="display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:8px"><label>نوع الحركة</label><select id="debtAction"><option value="add">إضافة دين للشخص</option><option value="collect">تحصيل من الشخص</option></select><small class="muted">كل حركة تُحفظ كسجل مستقل، ويُحسب رصيد الشخص من الإضافات والتحصيلات.</small></div>
+<div id="creditFields" style="display:none"><small class="muted">الكريديت يتطلب اسم البنك أو شركة التقسيط والقيمة فقط، دون تاريخ.</small></div>
+<label>ملاحظات (اختياري)</label><textarea id="notes" rows="2" placeholder="تفاصيل إضافية"></textarea>
+<div class="actions"><button class="btn full" id="saveButton" type="submit">حفظ السجل</button></div></form></div></section>
 <section id="assistant" class="view"><div class="section-title">المساعد المالي</div><div class="panel"><div style="font-size:28px">🤖</div><h3>مساعد Osman Wealth</h3><p class="muted" style="font-size:13px;line-height:1.8">النسخة الحالية تحفظ بياناتك على هذا الجهاز فقط. يمكنك تصدير ملخص البيانات ومشاركته معي لتحليله. الربط المباشر الآمن مع ChatGPT سنضيفه في مرحلة لاحقة.</p><button class="btn full" onclick="exportJSON()">تصدير نسخة بيانات للتحليل</button><div style="height:10px"></div><button class="btn secondary full" onclick="document.getElementById('importFile').click()">استيراد نسخة احتياطية</button><input id="importFile" type="file" accept="application/json" hidden onchange="importJSON(event)"></div></section>
 <section id="settings" class="view"><div class="section-title">الإعدادات والنسخ الاحتياطي</div><div class="panel"><p class="muted" style="font-size:13px;line-height:1.8">البيانات محفوظة محليًا في متصفح هذا الجهاز. مسح بيانات المتصفح أو تغيير الجهاز قد يؤدي لفقدانها؛ احتفظ بنسخة احتياطية بانتظام.</p><button class="btn full" onclick="exportJSON()">تنزيل نسخة احتياطية JSON</button><div style="height:10px"></div><button class="btn secondary full" onclick="document.getElementById('csvFile').click()">استيراد CSV (قريبًا: استخدم JSON حاليًا)</button><input id="csvFile" type="file" hidden disabled></div></section>
 </main>
 <nav><button class="active" data-view="home" onclick="showView('home')"><strong>⌂</strong>الرئيسية</button><button data-view="data" onclick="showView('data')"><strong>▤</strong>السجلات</button><button data-view="add" onclick="openAdd()"><strong>＋</strong>إضافة</button><button data-view="assistant" onclick="showView('assistant')"><strong>✦</strong>المساعد</button><button data-view="settings" onclick="showView('settings')"><strong>⚙</strong>الإعدادات</button></nav>
 <div id="toast"></div>
 <script>
-const KEY='osman_wealth_records_v1';let records=[];let editingId=null;
-try{records=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){records=[]}
+const KEY='osman_wealth_records_v1';let records=[];
+try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+let editingId=null;
+const el=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
 function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
-function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='data')renderList();window.scrollTo(0,0)}
-function openAdd(){editingId=null;document.getElementById('entryForm').reset();document.getElementById('formTitle').textContent='إضافة سجل مالي';document.getElementById('submitBtn').textContent='حفظ السجل';document.getElementById('cancelEditBtn').style.display='none';document.getElementById('date').value=new Date().toISOString().slice(0,10);toggleInvestmentFields();showView('add')}
-function toggleInvestmentFields(){const isInv=document.getElementById('type').value==='استثمارات';document.getElementById('investmentFields').style.display=isInv?'block':'none';document.getElementById('amountWrap').style.display=isInv?'none':'block';document.getElementById('amount').required=!isInv;}
-document.getElementById('entryForm').addEventListener('submit',e=>{
- e.preventDefault();
- try {
-  const el=id=>document.getElementById(id);
-  const selectedType=el('type').value;
-  const isInv=selectedType==='استثمارات';
-  const recordName=el('name').value.trim();
-  let rec={id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now()),type:selectedType,name:recordName,amount:Number(el('amount').value||0),date:el('date').value,notes:el('notes').value};
-  if(isInv){
-   const qty=Number(el('quantity').value||0),avg=Number(el('avgPrice').value||0),price=Number(el('currentPrice').value||0);
-   rec.assetType=el('assetType').value;rec.assetName=el('assetName').value.trim()||recordName;rec.quantity=qty;rec.avgPrice=avg;rec.currentPrice=price;
-   if(qty>0&&price>0)rec.amount=qty*price;else if(!rec.amount){toast('أدخل الكمية والسعر الحالي أو قيمة الاستثمار');return;}
-   rec.costValue=qty*avg;rec.profitLoss=rec.amount-rec.costValue;
-  }
-  if(editingId){
-   const index=records.findIndex(r=>String(r.id)===String(editingId));
-   if(index<0){toast('لم يتم العثور على السجل المطلوب تعديله');return;}
-   rec={...records[index],...rec,id:records[index].id};records[index]=rec;
-   save();renderList();showView('data');toast('تم تحديث السجل بنجاح');
-  }else{
-   records.unshift(rec);save();showView('home');toast('تم حفظ السجل على جهازك');
-  }
-  editingId=null;
- } catch(err) { console.error('Save record failed:',err);toast('تعذر الحفظ. راجع الحقول وحاول مرة أخرى'); }
-});
-
-function sum(t){return records.filter(r=>r.type===t).reduce((a,r)=>a+Number(r.amount),0)}
-function render(){let inv=sum('استثمارات'),cashv=sum('كاش'),cred=sum('كريديت'),inst=sum('أقساط'),owed=sum('ديون لك'),debt=sum('ديون عليك');let assets=inv+cashv+owed,liabs=cred+inst+debt;document.getElementById('networth').textContent=money(assets-liabs)+' EGP';document.getElementById('assets').textContent=money(assets);document.getElementById('liabilities').textContent=money(liabs);[['investments',inv],['cash',cashv],['credit',cred],['installments',inst],['owedToYou',owed],['debts',debt]].forEach(([id,v])=>document.getElementById(id).textContent=money(v));document.getElementById('recent').innerHTML=records.length?records.slice(0,4).map(rowHTML).join(''):'<div class="empty">لسه مفيش بيانات. ابدأ بإضافة أول رصيد.</div>'; }
-function rowHTML(r){let extra=r.type==='استثمارات'&&r.quantity?`<small>${esc(r.assetType||'استثمار')} · ${esc(r.quantity)} وحدة × ${money(r.currentPrice||0)}</small>`:'';return `<div class="row"><div><b>${esc(r.assetName||r.name)}</b><small>${esc(r.type)} · ${esc(r.date||'')}</small>${extra}</div><div class="amount">${money(r.amount)} EGP</div></div>`}
+function toast(s){let t=el('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderList(){let f=document.getElementById('filter').value,arr=records.filter(r=>f==='all'||r.type===f);document.getElementById('records').innerHTML=arr.length?arr.map(r=>{let detail=r.type==='استثمارات'&&r.quantity?`<small>${esc(r.assetType||'استثمار')} · الكمية ${money(r.quantity)} · شراء ${money(r.avgPrice||0)} · حالي ${money(r.currentPrice||0)}</small><small style="color:${(r.profitLoss||0)>=0?'var(--green)':'var(--red)'}">ربح/خسارة: ${money(r.profitLoss||0)} EGP</small>`:'';return `<div class="row"><div style="min-width:0;flex:1"><b>${esc(r.assetName||r.name)}</b><small>${esc(r.type)} · ${esc(r.date||'')}</small>${detail}${r.notes?`<small>${esc(r.notes)}</small>`:''}</div><div style="text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="amount">${money(r.amount)} EGP</div><div style="display:flex;gap:6px"><button class="btn secondary" style="padding:6px 10px;min-height:32px" onclick="editRecord('${String(r.id).replace(/'/g,'\\\'')}')">تعديل</button><button class="btn danger" style="padding:6px 10px;min-height:32px" onclick="removeRecord('${String(r.id).replace(/'/g,'\\\'')}')">حذف</button></div></div></div>`}).join(''):'<div class="empty">لا توجد سجلات في هذا القسم.</div>'}
-function editRecord(id){const r=records.find(x=>String(x.id)===String(id));if(!r){toast('السجل غير موجود');return;}editingId=r.id;const set=(key,value)=>{const el=document.getElementById(key);if(el)el.value=value??'';};set('type',r.type);set('name',r.name||r.assetName||'');set('amount',r.amount);set('date',r.date||new Date().toISOString().slice(0,10));set('notes',r.notes||'');set('assetType',r.assetType||'أسهم');set('assetName',r.assetName||r.name||'');set('quantity',r.quantity);set('avgPrice',r.avgPrice);set('currentPrice',r.currentPrice);toggleInvestmentFields();document.getElementById('formTitle').textContent='تعديل سجل مالي';document.getElementById('submitBtn').textContent='حفظ التعديلات';document.getElementById('cancelEditBtn').style.display='block';showView('add');}
-function cancelEdit(){editingId=null;openAdd();showView('data');}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='data')renderList();window.scrollTo(0,0)}
+function openSection(type){el('filter').value=type;showView('data');renderList()}
+function openAdd(){editingId=null;el('entryForm').reset();el('recordId').value='';el('formTitle').textContent='إضافة سجل مالي';el('saveButton').textContent='حفظ السجل';el('type').value='استثمارات';el('date').value=today();el('paidCount').value='0';toggleFields();showView('add')}
+function cancelEdit(){editingId=null;openSection(el('filter').value==='all'?'all':el('filter').value)}
+function toggleFields(){
+ const t=el('type').value,inv=t==='استثمارات',inst=t==='أقساط',debt=t==='ديون لك',credit=t==='كريديت';
+ el('investmentFields').style.display=inv?'block':'none';el('installmentFields').style.display=inst?'block':'none';el('debtFields').style.display=debt?'block':'none';el('creditFields').style.display=credit?'block':'none';
+ el('amountWrap').style.display=(inv||inst)?'none':'block';el('dateWrap').style.display=credit?'none':'block';
+ el('amount').required=!(inv||inst);el('date').required=!credit;
+ el('amountLabel').textContent=inst?'إجمالي قيمة الأقساط':debt?'قيمة الحركة':'القيمة بالجنيه';
+ el('generalFields').style.display='block';
+ toggleInstallmentMode();updatePreviews();
+}
+function toggleInstallmentMode(){el('variableScheduleWrap').style.display=el('installmentMode').value==='variable'?'block':'none';updatePreviews()}
+function parseSchedule(text){return String(text||'').split(/\n/).map(x=>x.trim()).filter(Boolean).map(line=>{let p=line.split(',');return {date:(p[0]||'').trim(),amount:Number((p[1]||'').trim())}}).filter(x=>x.amount>0)}
+function installmentStats(r){
+ if(r.type!=='أقساط')return {total:0,paid:0,remaining:0,paidCount:0,remainingCount:0};
+ let schedule=Array.isArray(r.schedule)?r.schedule:[],months=Math.max(0,Number(r.months||0)),paidCount=Math.min(months,Math.max(0,Number(r.paidCount||0)));
+ let total=Number(r.installmentTotal??r.amount??0),paid=0,remaining=0,remainingCount=0;
+ if(!months && !schedule.length){return {total,paid:0,remaining:total,paidCount:0,remainingCount:total>0?1:0}}
+ if(r.installmentMode==='variable'&&schedule.length){total=schedule.reduce((s,x)=>s+Number(x.amount||0),0);schedule.forEach((x,i)=>{if(i<paidCount)paid+=Number(x.amount||0);else{remaining+=Number(x.amount||0);remainingCount++}});months=schedule.length}
+ else {let each=months?total/months:0;paid=each*paidCount;remaining=Math.max(0,total-paid);remainingCount=Math.max(0,months-paidCount)}
+ return {total,paid,remaining,paidCount,remainingCount};
+}
+function debtBalanceFor(name){return records.filter(r=>r.type==='ديون لك'&&r.name===name).reduce((s,r)=>s+(r.debtAction==='collect'?-1:1)*Number(r.amount||0),0)}
+function aggregate(type){return records.filter(r=>r.type===type).reduce((s,r)=>s+Number(r.amount||0),0)}
+function totalInstallmentsRemaining(){return records.filter(r=>r.type==='أقساط').reduce((s,r)=>s+installmentStats(r).remaining,0)}
+function render(){
+ let inv=aggregate('استثمارات'),cashv=aggregate('كاش'),cred=aggregate('كريديت'),inst=totalInstallmentsRemaining(),owedNames=[...new Set(records.filter(r=>r.type==='ديون لك').map(r=>r.name))],owed=owedNames.reduce((s,n)=>s+debtBalanceFor(n),0),debt=aggregate('ديون عليك'),assets=inv+cashv+owed,liabs=inst;
+ el('networth').textContent=money(assets-liabs)+' EGP';el('assets').textContent=money(assets);el('liabilities').textContent=money(liabs);
+ [['investments',inv],['cash',cashv],['credit',cred],['installments',inst],['owedToYou',owed],['debts',debt]].forEach(([id,v])=>el(id).textContent=money(v));
+ el('recent').innerHTML=records.length?records.slice(0,5).map(rowHTML).join(''):'<div class="empty">لسه مفيش بيانات. ابدأ بإضافة أول رصيد.</div>';
+}
+function rowHTML(r){let value=Number(r.amount||0);if(r.type==='أقساط')value=installmentStats(r).remaining;let title=r.assetName||r.name;let extra='';
+ if(r.type==='استثمارات'&&r.quantity)extra=`<small>${esc(r.assetType||'استثمار')} · ${esc(r.quantity)} وحدة × ${money(r.currentPrice||0)} · ربح/خسارة ${money(r.profitLoss||0)}</small>`;
+ if(r.type==='أقساط'){let s=installmentStats(r);extra=`<small>مدفوع ${s.paidCount} · متبقي ${s.remainingCount} قسط · إجمالي مدفوع ${money(s.paid)} جنيه</small>`}
+ if(r.type==='ديون لك')extra=`<small>${r.debtAction==='collect'?'تحصيل من':'إضافة دين على'} ${esc(r.name)} · رصيد الشخص ${money(debtBalanceFor(r.name))}</small>`;
+ return `<div class="row"><div><b>${esc(title)}</b><small>${esc(r.type)} · ${esc(r.date||'')}</small>${extra}</div><div class="amount">${money(value)} EGP</div></div>`}
+function renderList(){
+ let f=el('filter').value,arr=records.filter(r=>f==='all'||r.type===f);
+ if(f==='ديون لك'){
+  let names=[...new Set(arr.map(r=>r.name))];el('records').innerHTML=names.length?names.map(n=>{let rs=arr.filter(r=>r.name===n),bal=debtBalanceFor(n);return `<div class="panel" style="margin:10px 0"><div class="row"><div><b>${esc(n)}</b><small>${rs.length} معاملة</small></div><b class="amount">${money(bal)} EGP</b></div>${rs.map(r=>recordHTML(r)).join('')}</div>`}).join(''):'<div class="empty">لا توجد ديون مسجلة.</div>';return;
+ }
+ el('records').innerHTML=arr.length?arr.map(recordHTML).join(''):'<div class="empty">لا توجد سجلات في هذا القسم.</div>';
+}
+function recordHTML(r){
+ let detail='';
+ if(r.type==='استثمارات'&&r.quantity)detail=`<small>${esc(r.assetType||'استثمار')} · الكمية ${money(r.quantity)} · شراء ${money(r.avgPrice||0)} · حالي ${money(r.currentPrice||0)}</small><small style="color:${(r.profitLoss||0)>=0?'var(--green)':'var(--red)'}">ربح/خسارة: ${money(r.profitLoss||0)} EGP</small>`;
+ if(r.type==='أقساط'){let s=installmentStats(r);detail=`<small>${r.installmentMode==='variable'?'أقساط متفاوتة':'أقساط متساوية'} · مدفوع ${s.paidCount} من ${r.months||s.paidCount+s.remainingCount} · المتبقي ${s.remainingCount}</small><small>إجمالي مدفوع ${money(s.paid)} · متبقي ${money(s.remaining)} جنيه</small>`}
+ if(r.type==='ديون لك')detail=`<small>${r.debtAction==='collect'?'تحصيل':'إضافة دين'} · رصيد ${money(debtBalanceFor(r.name))} جنيه</small>`;
+ return `<div class="row"><div style="min-width:0;flex:1"><b>${esc(r.assetName||r.name)}</b><small>${esc(r.type)} · ${esc(r.date||'بدون تاريخ')}</small>${detail}${r.notes?`<small>${esc(r.notes)}</small>`:''}</div><div style="text-align:left;min-width:104px"><div class="amount">${money(r.type==='أقساط'?installmentStats(r).remaining:r.amount)}</div><div style="display:flex;gap:5px;margin-top:7px;justify-content:flex-end"><button class="btn secondary" style="padding:6px 10px;min-height:34px" onclick="editRecord('${r.id}')">تعديل</button><button class="btn danger" style="padding:6px 10px;min-height:34px" onclick="removeRecord('${r.id}')">حذف</button></div></div></div>`;
+}
+function editRecord(id){
+ let r=records.find(x=>String(x.id)===String(id));if(!r)return;
+ editingId=r.id;el('entryForm').reset();el('recordId').value=r.id;el('type').value=r.type;el('name').value=r.name||'';el('amount').value=r.amount??'';el('date').value=r.date||'';el('notes').value=r.notes||'';
+ el('assetType').value=r.assetType||'أسهم';el('assetName').value=r.assetName||'';el('quantity').value=r.quantity??'';el('avgPrice').value=r.avgPrice??'';el('currentPrice').value=r.currentPrice??'';
+ el('installmentMode').value=r.installmentMode||'equal';el('installmentTotal').value=r.installmentTotal??r.amount??'';el('installmentMonths').value=r.months??'';el('paidCount').value=r.paidCount??0;el('firstDueDate').value=r.firstDueDate||'';el('variableSchedule').value=(r.schedule||[]).map(x=>`${x.date||''},${x.amount}`).join('\n');
+ el('debtAction').value=r.debtAction||'add';el('formTitle').textContent='تعديل سجل مالي';el('saveButton').textContent='حفظ التعديلات';toggleFields();showView('add');
+}
 function removeRecord(id){if(confirm('متأكد من حذف هذا السجل؟')){records=records.filter(r=>String(r.id)!==String(id));save();renderList();toast('تم الحذف')}}
-function exportJSON(){let blob=new Blob([JSON.stringify({app:'Osman Wealth',version:1,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='osman-wealth-backup.json';a.click();URL.revokeObjectURL(a.href);toast('تم تجهيز النسخة الاحتياطية')}
-function importJSON(ev){let f=ev.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result);let arr=Array.isArray(d)?d:d.records;if(!Array.isArray(arr))throw 0;if(confirm('سيتم استبدال السجلات الحالية. هل تريد المتابعة؟')){records=arr;save();toast('تم استيراد البيانات')}}catch(e){toast('ملف غير صالح')}ev.target.value=''};rd.readAsText(f)}
-document.getElementById('date').value=new Date().toISOString().slice(0,10);
-toggleInvestmentFields();
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+function updatePreviews(){
+ if(!el('investmentFields'))return;
+ let q=Number(el('quantity').value||0),a=Number(el('avgPrice').value||0),p=Number(el('currentPrice').value||0),market=q*p,cost=q*a;
+ el('previewMarket').textContent=money(market);el('previewCost').textContent=money(cost);el('previewPL').textContent=money(market-cost);
+ let total=Number(el('installmentTotal').value||0),months=Number(el('installmentMonths').value||0),paidCount=Number(el('paidCount').value||0),paid=0,remaining=0;
+ if(el('installmentMode').value==='variable'){let s=parseSchedule(el('variableSchedule').value);paid=s.slice(0,paidCount).reduce((x,r)=>x+r.amount,0);remaining=s.slice(paidCount).reduce((x,r)=>x+r.amount,0)}
+ else{let each=months?total/months:0;paid=each*paidCount;remaining=Math.max(0,total-paid)}
+ el('paidTotalPreview').textContent=money(paid);el('remainingPreview').textContent=money(remaining);
+}
+['quantity','avgPrice','currentPrice','installmentTotal','installmentMonths','paidCount','variableSchedule'].forEach(id=>el(id).addEventListener('input',updatePreviews));
+el('entryForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ try{
+  let t=el('type').value,isInv=t==='استثمارات',isInst=t==='أقساط',isCredit=t==='كريديت',isDebt=t==='ديون لك';
+  let name=el('name').value.trim(),amount=Number(el('amount').value||0),date=isCredit?'':el('date').value;
+  if(!name){toast('اكتب الاسم أولًا');return}
+  let rec={id:editingId||((window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())),type:t,name,amount,date,notes:el('notes').value.trim()};
+  if(isInv){
+   let qty=Number(el('quantity').value||0),avg=Number(el('avgPrice').value||0),price=Number(el('currentPrice').value||0);
+   rec.assetType=el('assetType').value;rec.assetName=el('assetName').value.trim()||name;rec.quantity=qty;rec.avgPrice=avg;rec.currentPrice=price;
+   if(qty<=0||avg<0||price<=0){toast('أدخل كمية وسعر شراء وسعر حالي صحيح');return}
+   rec.amount=qty*price;rec.costValue=qty*avg;rec.profitLoss=rec.amount-rec.costValue;
+  }
+  if(isInst){
+   rec.installmentMode=el('installmentMode').value;rec.installmentTotal=Number(el('installmentTotal').value||0);rec.months=Number(el('installmentMonths').value||0);rec.paidCount=Number(el('paidCount').value||0);rec.firstDueDate=el('firstDueDate').value;
+   if(rec.installmentMode==='variable'){rec.schedule=parseSchedule(el('variableSchedule').value);if(!rec.schedule.length){toast('أدخل جدول الأقساط: التاريخ,القيمة');return}rec.months=rec.schedule.length;rec.installmentTotal=rec.schedule.reduce((s,x)=>s+x.amount,0)}
+   if(rec.installmentTotal<=0||rec.months<=0||rec.paidCount>rec.months){toast('راجع إجمالي القيمة وعدد الأقساط والمدفوع');return}
+   rec.amount=rec.installmentTotal;
+  }
+  if(isDebt){rec.debtAction=el('debtAction').value;if(rec.debtAction==='collect'&&amount>debtBalanceFor(name)+(editingId?Number(records.find(x=>x.id===editingId)?.amount||0):0)){toast('قيمة التحصيل أكبر من رصيد الشخص');return}}
+  if(isCredit){rec.date='';}
+  if(isInv&&rec.amount<=0){toast('قيمة الاستثمار غير صحيحة');return}
+  if(editingId){let i=records.findIndex(x=>String(x.id)===String(editingId));if(i<0)throw new Error('Record not found');records[i]=rec}
+  else records.unshift(rec);
+  editingId=null;save();showView('home');toast('تم حفظ السجل بنجاح');
+ }catch(err){console.error(err);toast('تعذر الحفظ. راجع البيانات وحاول مرة أخرى')}
+});
+function exportJSON(){let blob=new Blob([JSON.stringify({app:'Osman Wealth',version:2,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='osman-wealth-backup.json';a.click();URL.revokeObjectURL(a.href);toast('تم تجهيز النسخة الاحتياطية')}
+function importJSON(ev){let f=ev.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result),arr=Array.isArray(d)?d:d.records;if(!Array.isArray(arr))throw 0;if(confirm('سيتم استبدال السجلات الحالية. هل تريد المتابعة؟')){records=arr;save();toast('تم استيراد البيانات')}}catch(e){toast('ملف غير صالح')}ev.target.value=''};rd.readAsText(f)}
+el('date').value=today();toggleFields();render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
