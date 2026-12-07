@@ -60,7 +60,23 @@ function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style
 function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='data')renderList();window.scrollTo(0,0)}
 function openAdd(){document.getElementById('entryForm').reset();document.getElementById('date').value=new Date().toISOString().slice(0,10);toggleInvestmentFields();showView('add')}
 function toggleInvestmentFields(){const isInv=document.getElementById('type').value==='استثمارات';document.getElementById('investmentFields').style.display=isInv?'block':'none';document.getElementById('amountWrap').style.display=isInv?'none':'block';document.getElementById('amount').required=!isInv;}
-document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();const isInv=type.value==='استثمارات';let rec={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:type.value,name:name.value.trim(),amount:Number(amount.value||0),date:date.value,notes:notes.value};if(isInv){const qty=Number(document.getElementById('quantity').value||0),avg=Number(document.getElementById('avgPrice').value||0),price=Number(document.getElementById('currentPrice').value||0);rec.assetType=document.getElementById('assetType').value;rec.assetName=document.getElementById('assetName').value.trim()||rec.name;rec.quantity=qty;rec.avgPrice=avg;rec.currentPrice=price;if(qty>0&&price>0)rec.amount=qty*price;else if(!rec.amount){toast('أدخل الكمية والسعر الحالي أو قيمة الاستثمار');return;}rec.costValue=qty*avg;rec.profitLoss=rec.amount-rec.costValue;}records.unshift(rec);save();showView('home');toast('تم حفظ السجل على جهازك')});
+document.getElementById('entryForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ try {
+  const el=id=>document.getElementById(id);
+  const selectedType=el('type').value;
+  const isInv=selectedType==='استثمارات';
+  const recordName=el('name').value.trim();
+  let rec={id:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now()),type:selectedType,name:recordName,amount:Number(el('amount').value||0),date:el('date').value,notes:el('notes').value};
+  if(isInv){
+   const qty=Number(el('quantity').value||0),avg=Number(el('avgPrice').value||0),price=Number(el('currentPrice').value||0);
+   rec.assetType=el('assetType').value;rec.assetName=el('assetName').value.trim()||recordName;rec.quantity=qty;rec.avgPrice=avg;rec.currentPrice=price;
+   if(qty>0&&price>0)rec.amount=qty*price;else if(!rec.amount){toast('أدخل الكمية والسعر الحالي أو قيمة الاستثمار');return;}
+   rec.costValue=qty*avg;rec.profitLoss=rec.amount-rec.costValue;
+  }
+  records.unshift(rec);save();showView('home');toast('تم حفظ السجل على جهازك');
+ } catch(err) { console.error('Save record failed:',err);toast('تعذر الحفظ. راجع الحقول وحاول مرة أخرى'); }
+});
 
 function sum(t){return records.filter(r=>r.type===t).reduce((a,r)=>a+Number(r.amount),0)}
 function render(){let inv=sum('استثمارات'),cashv=sum('كاش'),cred=sum('كريديت'),inst=sum('أقساط'),owed=sum('ديون لك'),debt=sum('ديون عليك');let assets=inv+cashv+owed,liabs=cred+inst+debt;document.getElementById('networth').textContent=money(assets-liabs)+' EGP';document.getElementById('assets').textContent=money(assets);document.getElementById('liabilities').textContent=money(liabs);[['investments',inv],['cash',cashv],['credit',cred],['installments',inst],['owedToYou',owed],['debts',debt]].forEach(([id,v])=>document.getElementById(id).textContent=money(v));document.getElementById('recent').innerHTML=records.length?records.slice(0,4).map(rowHTML).join(''):'<div class="empty">لسه مفيش بيانات. ابدأ بإضافة أول رصيد.</div>'; }
