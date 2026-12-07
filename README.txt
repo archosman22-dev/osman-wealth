@@ -1,24 +1,18 @@
-Osman Wealth v0.4.0 — Integrated finance workflow update
+Osman Wealth v0.5.0 — Investment, Expenses and Backup update
 
-Changes:
-- Dashboard tiles open their corresponding filtered record lists.
-- Records can be edited in place; edits preserve the original record ID and do not duplicate records.
-- Installments support equal monthly installments and variable schedules.
-- Installment records track paid installment count, paid value, remaining count, and remaining value.
-- 'Debts owed to me' stores each addition/collection as an independent transaction and groups transactions by person.
-- Credit entries require only institution name and amount; date is omitted.
-- Dashboard credit label is now 'قيمة الكريديت'.
-- Total liabilities on the dashboard now equal remaining installments only.
-- Existing localStorage key remains: osman_wealth_records_v1.
-- Existing records are loaded without clearing local storage.
+Implemented:
+- Investment summary with P/L, percentage performance ranking and summary layout.
+- Add more investment units with weighted-average purchase price.
+- Partial and full investment sales with sale date, quantity, price and realized P/L.
+- Partial sales remain attached to active investment records; closed investments move to History only after the full remaining quantity is sold.
+- Expenses module with categories, date, notes, edit/delete, monthly and total summaries. No income module.
+- Export All Data JSON includes records, expenses and closed investments.
+- Import All Data validates the file, previews counts, merges with current data and skips duplicates. Existing data is not replaced.
+- Export Investments Only creates a separate JSON for ChatGPT review, including active and closed investments and sale operations. This review file is not importable as a full backup.
+- Existing localStorage key remains osman_wealth_records_v1. Additional app data is stored under osman_wealth_meta_v1.
+- Service worker cache updated to v9.
 
-Variable installment schedule format:
-One installment per line: YYYY-MM-DD,amount
-Example:
-2027-01-01,2500
-2027-02-01,3000
-
-Deployment:
-Replace the existing project files in the GitHub Pages repository with these files.
-Do not clear browser/app storage. Export a JSON backup before testing or deployment.
-This release has been syntax-checked; it still requires real-device functional testing before entering live financial data.
+Important:
+- Export a full backup before installing or testing.
+- The app keeps local data on this browser/device; the backup file should be stored separately.
+- Test with sample records before entering live financial data.
