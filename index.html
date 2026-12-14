@@ -28,7 +28,7 @@ input,select,textarea{width:100%;border:1px solid #dce5de;border-radius:12px;pad
 <header><div><div class="brand">OSMAN <span>WEALTH</span></div><div class="sub">لوحة التحكم المالية الشخصية</div></div><span class="pill">نسخة تجريبية v0.5.1</span></header>
 <main>
 <section id="home" class="view active">
- <div class="hero"><div class="label">صافي الثروة التقديري</div><div class="net" id="networth">0.00 EGP</div><div class="hero-grid"><div class="hero-stat"><small>إجمالي الأصول</small><b id="assets">0.00</b></div><div class="hero-stat"><small>إجمالي الالتزامات</small><b id="liabilities">0.00</b></div></div></div>
+ <div class="hero"><div class="label">صافي الثروة التقديري</div><div class="net" id="networth">0.00 EGP</div><div class="hero-grid"><div class="hero-stat"><small>إجمالي الأصول</small><b id="assets">0.00</b></div><div class="hero-stat"><small>إجمالي الالتزامات</small><b id="liabilities">0.00</b></div></div><div class="hero-stat" style="margin-top:10px"><small>الالتزامات الشهرية</small><b id="monthlyLiabilities">0.00 EGP</b></div></div>
  <div class="section-title">ملخص أموالك <span class="muted" style="font-size:11px;font-weight:400">EGP</span></div>
  <div class="grid">
   <button class="tile" onclick="openSection('استثمارات')"><div class="ico">📈</div><small>الاستثمارات</small><b id="investments">0.00</b></button>
@@ -144,9 +144,10 @@ function installmentStats(r){
 function debtBalanceFor(name){return records.filter(r=>r.type==='ديون لك'&&r.name===name).reduce((s,r)=>s+(r.debtAction==='collect'?-1:1)*Number(r.amount||0),0)}
 function aggregate(type){return records.filter(r=>r.type===type).reduce((s,r)=>s+Number(r.amount||0),0)}
 function totalInstallmentsRemaining(){return records.filter(r=>r.type==='أقساط').reduce((s,r)=>s+installmentStats(r).remaining,0)}
+function totalMonthlyInstallments(){return records.filter(r=>r.type==='أقساط').reduce((sum,r)=>{const st=installmentStats(r);return sum+(st.remainingCount>0?st.remaining/st.remainingCount:0)},0)}
 function render(){
- let inv=aggregate('استثمارات'),cashv=aggregate('كاش'),cred=aggregate('كريديت'),inst=totalInstallmentsRemaining(),owedNames=[...new Set(records.filter(r=>r.type==='ديون لك').map(r=>r.name))],owed=owedNames.reduce((s,n)=>s+debtBalanceFor(n),0),debt=aggregate('ديون عليك'),assets=inv+cashv+owed,liabs=inst;
- el('networth').textContent=money(assets-liabs)+' EGP';el('assets').textContent=money(assets);el('liabilities').textContent=money(liabs);
+ let inv=aggregate('استثمارات'),cashv=aggregate('كاش'),cred=aggregate('كريديت'),inst=totalInstallmentsRemaining(),monthlyLiabs=totalMonthlyInstallments(),owedNames=[...new Set(records.filter(r=>r.type==='ديون لك').map(r=>r.name))],owed=owedNames.reduce((s,n)=>s+debtBalanceFor(n),0),debt=aggregate('ديون عليك'),assets=inv+cashv+owed,liabs=inst;
+ el('networth').textContent=money(assets-liabs)+' EGP';el('assets').textContent=money(assets);el('liabilities').textContent=money(liabs);el('monthlyLiabilities').textContent=money(monthlyLiabs)+' EGP';
  [['investments',inv],['cash',cashv],['credit',cred],['installments',inst],['owedToYou',owed],['debts',debt]].forEach(([id,v])=>el(id).textContent=money(v));
  let expTotal=meta.expenses.reduce((a,x)=>a+Number(x.amount||0),0);if(el('expensesTotal'))el('expensesTotal').textContent=money(expTotal);
  el('recent').innerHTML=records.length?records.slice(0,5).map(rowHTML).join(''):'<div class="empty">لسه مفيش بيانات. ابدأ بإضافة أول رصيد.</div>';
