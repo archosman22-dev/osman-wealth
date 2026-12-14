@@ -1,4 +1,4 @@
-Osman Wealth v0.5.0 — Investment, Expenses and Backup update
+Osman Wealth v0.5.1 — Investment, Expenses and Backup update
 
 Implemented:
 - Investment summary with P/L, percentage performance ranking and summary layout.
@@ -16,3 +16,9 @@ Important:
 - Export a full backup before installing or testing.
 - The app keeps local data on this browser/device; the backup file should be stored separately.
 - Test with sample records before entering live financial data.
+
+v0.5.1 updates:
+- First-launch password setup; password is stored as a PBKDF2-SHA256 hash with a random salt (not plain text).
+- Re-authentication when reopening after more than 30 seconds away from the app.
+- Three consecutive Back presses within 3 seconds are required to exit.
+- Existing financial records and storage keys are preserved.

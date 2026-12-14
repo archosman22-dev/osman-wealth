@@ -19,10 +19,13 @@ nav button{border:0;background:none;color:var(--muted);font-size:11px;display:fl
 input,select,textarea{width:100%;border:1px solid #dce5de;border-radius:12px;padding:12px;background:#fff;font:inherit;font-size:14px;min-height:46px;color:var(--ink)}label{font-size:12px;color:var(--muted);display:block;margin:12px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .wide{grid-column:1/-1}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.mini{padding:7px 9px;min-height:34px;font-size:12px}.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:10px 0}.statbox{background:#f7faf8;border-radius:12px;padding:11px}.statbox small{display:block;color:var(--muted);font-size:11px}.statbox b{display:block;margin-top:4px}.barrow{display:grid;grid-template-columns:70px 1fr 76px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.bartrack{height:9px;background:#edf1ee;border-radius:10px;overflow:hidden}.barfill{height:100%;background:var(--green);border-radius:10px}.barfill.loss{background:var(--red)}.positive{color:var(--green)}.negative{color:var(--red)}.dangertext{color:var(--red)}
 .pill{font-size:11px;border-radius:30px;padding:4px 8px;background:var(--pale);color:var(--green)}.muted{color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 #toast{position:fixed;bottom:90px;left:16px;right:16px;background:#183d2b;color:white;padding:12px 16px;border-radius:12px;text-align:center;display:none;z-index:8}
+#authGate{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+#authGate .auth-card{width:min(100%,420px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+#authGate h2{margin:0 0 8px;font-size:22px}#authGate p{color:var(--muted);font-size:13px;line-height:1.7}#authError{color:var(--red);font-size:12px;min-height:20px;margin-top:8px}
 @media(min-width:650px){main{padding-top:18px}.grid{grid-template-columns:repeat(3,1fr)}}
 </style></head>
 <body>
-<header><div><div class="brand">OSMAN <span>WEALTH</span></div><div class="sub">لوحة التحكم المالية الشخصية</div></div><span class="pill">نسخة تجريبية v0.5.0</span></header>
+<header><div><div class="brand">OSMAN <span>WEALTH</span></div><div class="sub">لوحة التحكم المالية الشخصية</div></div><span class="pill">نسخة تجريبية v0.5.1</span></header>
 <main>
 <section id="home" class="view active">
  <div class="hero"><div class="label">صافي الثروة التقديري</div><div class="net" id="networth">0.00 EGP</div><div class="hero-grid"><div class="hero-stat"><small>إجمالي الأصول</small><b id="assets">0.00</b></div><div class="hero-stat"><small>إجمالي الالتزامات</small><b id="liabilities">0.00</b></div></div></div>
@@ -69,6 +72,19 @@ input,select,textarea{width:100%;border:1px solid #dce5de;border-radius:12px;pad
 </main>
 <nav><button class="active" data-view="home" onclick="showView('home')"><strong>⌂</strong>الرئيسية</button><button data-view="data" onclick="showView('data')"><strong>▤</strong>السجلات</button><button data-view="add" onclick="openAdd()"><strong>＋</strong>إضافة</button><button data-view="expenses" onclick="showView('expenses')"><strong>▧</strong>المصروفات</button><button data-view="history" onclick="showView('history')"><strong>◷</strong>History</button><button data-view="assistant" onclick="showView('assistant')"><strong>✦</strong>المساعد</button><button data-view="settings" onclick="showView('settings')"><strong>⚙</strong>الإعدادات</button></nav>
 <div id="toast"></div>
+<div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="auth-card">
+  <div style="font-size:30px;margin-bottom:10px">🔐</div>
+  <h2 id="authTitle">تأمين Osman Wealth</h2>
+  <p id="authHint">أنشئ كلمة مرور لحماية بياناتك المالية. ستُطلب منك عند فتح التطبيق بعد مرور أكثر من 30 ثانية على مغادرته.</p>
+  <form id="authForm">
+   <label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل">
+   <div id="confirmWrap"><label for="authConfirm">تأكيد كلمة المرور</label><input id="authConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="أعد كتابة كلمة المرور"></div>
+   <div id="authError" aria-live="polite"></div>
+   <button class="btn full" id="authSubmit" type="submit">حفظ كلمة المرور</button>
+  </form>
+ </div>
+</div>
 <script>
 const KEY='osman_wealth_records_v1', META_KEY='osman_wealth_meta_v1';let records=[],meta={expenses:[],closedInvestments:[]};
 try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
@@ -80,6 +96,27 @@ const today=()=>new Date().toISOString().slice(0,10);
 function save(){localStorage.setItem(KEY,JSON.stringify(records));localStorage.setItem(META_KEY,JSON.stringify(meta));render()}
 function toast(s){let t=el('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+// App access protection: password hash is stored locally, never as plain text.
+const AUTH_HASH_KEY='ow_password_hash_v1',AUTH_SALT_KEY='ow_password_salt_v1',LAST_ACTIVE_KEY='ow_last_active_v1',UNLOCKED_KEY='ow_unlocked_v1';
+const IDLE_LOCK_MS=30000;
+let authMode='setup',backPressCount=0,backPressTimer=null,allowExit=false;
+const authGate=el('authGate'),authForm=el('authForm'),authPassword=el('authPassword'),authConfirm=el('authConfirm');
+function bytesToHex(bytes){return Array.from(bytes).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function hexToBytes(hex){return new Uint8Array((hex.match(/.{1,2}/g)||[]).map(x=>parseInt(x,16)))}
+async function derivePasswordHash(password,saltHex){if(!crypto.subtle)throw new Error('المتصفح لا يدعم تشفير كلمة المرور. افتح التطبيق عبر HTTPS.');const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:hexToBytes(saltHex),iterations:150000,hash:'SHA-256'},key,256);return bytesToHex(new Uint8Array(bits))}
+function showAuth(mode){authMode=mode;authGate.style.display='flex';authForm.reset();el('authError').textContent='';const setup=mode==='setup';el('authTitle').textContent=setup?'إنشاء كلمة مرور':'تسجيل الدخول';el('authHint').textContent=setup?'أنشئ كلمة مرور لحماية بياناتك المالية. ستُطلب منك عند فتح التطبيق بعد مرور أكثر من 30 ثانية على مغادرته.':'أدخل كلمة المرور لفتح Osman Wealth.';el('confirmWrap').style.display=setup?'block':'none';el('authSubmit').textContent=setup?'حفظ كلمة المرور':'دخول';authPassword.autocomplete=setup?'new-password':'current-password';setTimeout(()=>authPassword.focus(),80)}
+function hideAuth(){authGate.style.display='none';sessionStorage.setItem(UNLOCKED_KEY,'1');localStorage.setItem(LAST_ACTIVE_KEY,String(Date.now()))}
+async function initializeAuth(){const configured=!!localStorage.getItem(AUTH_HASH_KEY);const last=Number(localStorage.getItem(LAST_ACTIVE_KEY)||0);const wasUnlocked=sessionStorage.getItem(UNLOCKED_KEY)==='1';if(!configured){showAuth('setup');return}if(!last||Date.now()-last>IDLE_LOCK_MS){sessionStorage.removeItem(UNLOCKED_KEY);showAuth('login');return}hideAuth()}
+authForm.addEventListener('submit',async e=>{e.preventDefault();const password=authPassword.value;if(authMode==='setup'){if(password.length<6){el('authError').textContent='كلمة المرور يجب ألا تقل عن 6 أحرف أو أرقام.';return}if(password!==authConfirm.value){el('authError').textContent='كلمتا المرور غير متطابقتين.';return}try{const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));const hash=await derivePasswordHash(password,salt);localStorage.setItem(AUTH_SALT_KEY,salt);localStorage.setItem(AUTH_HASH_KEY,hash);hideAuth();toast('تم إعداد كلمة المرور بنجاح')}catch(err){el('authError').textContent=err.message||'تعذر إعداد كلمة المرور.'}}else{try{const salt=localStorage.getItem(AUTH_SALT_KEY)||'';const hash=await derivePasswordHash(password,salt);if(hash!==localStorage.getItem(AUTH_HASH_KEY)){el('authError').textContent='كلمة المرور غير صحيحة.';authPassword.value='';authPassword.focus();return}hideAuth();toast('تم تسجيل الدخول')}catch(err){el('authError').textContent=err.message||'تعذر التحقق من كلمة المرور.'}}});
+function markActive(){if(authGate.style.display==='flex')return;localStorage.setItem(LAST_ACTIVE_KEY,String(Date.now()))}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(authGate.style.display!=='flex')localStorage.setItem(LAST_ACTIVE_KEY,String(Date.now()))}else if(localStorage.getItem(AUTH_HASH_KEY)){const last=Number(localStorage.getItem(LAST_ACTIVE_KEY)||0);if(!last||Date.now()-last>IDLE_LOCK_MS){sessionStorage.removeItem(UNLOCKED_KEY);showAuth('login')}else markActive()}});
+window.addEventListener('pagehide',()=>{if(authGate.style.display!=='flex')localStorage.setItem(LAST_ACTIVE_KEY,String(Date.now()))});
+window.addEventListener('pageshow',()=>{if(localStorage.getItem(AUTH_HASH_KEY)){const last=Number(localStorage.getItem(LAST_ACTIVE_KEY)||0);if(!last||Date.now()-last>IDLE_LOCK_MS){sessionStorage.removeItem(UNLOCKED_KEY);showAuth('login')}}});
+// Require three consecutive Android/browser Back presses within 3 seconds to exit.
+function armBackTrap(){history.pushState({owBackTrap:true},'',location.href)}
+armBackTrap();
+window.addEventListener('popstate',()=>{if(allowExit)return;backPressCount++;if(backPressTimer)clearTimeout(backPressTimer);if(backPressCount<3){toast(`اضغط زر الرجوع ${3-backPressCount} مرة أخرى للخروج`);armBackTrap();backPressTimer=setTimeout(()=>{backPressCount=0;backPressTimer=null},3000)}else{allowExit=true;toast('جارٍ الخروج…');setTimeout(()=>{history.back()},80)}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!allowExit){e.preventDefault();backPressCount++;if(backPressTimer)clearTimeout(backPressTimer);if(backPressCount<3){toast(`اضغط زر الرجوع ${3-backPressCount} مرة أخرى للخروج`);backPressTimer=setTimeout(()=>{backPressCount=0;backPressTimer=null},3000)}else{allowExit=true;history.back()}}});
 function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='data')renderList();if(id==='expenses')renderExpenses();if(id==='history')renderHistory();window.scrollTo(0,0)}
 function openSection(type){el('filter').value=type;showView('data');renderList()}
 function openAdd(){editingId=null;investmentBuyTargetId=null;el('entryForm').reset();el('recordId').value='';el('formTitle').textContent='إضافة سجل مالي';el('saveButton').textContent='حفظ السجل';el('type').value='استثمارات';el('date').value=today();el('paidCount').value='0';toggleFields();showView('add')}
@@ -200,5 +237,6 @@ el('expenseForm').addEventListener('submit',e=>{e.preventDefault();const id=el('
 function renderExpenses(){const total=meta.expenses.reduce((s,x)=>s+Number(x.amount||0),0),month=new Date().toISOString().slice(0,7),monthly=meta.expenses.filter(x=>(x.date||'').startsWith(month)).reduce((s,x)=>s+Number(x.amount||0),0);el('expensesGrand').textContent=money(total)+' EGP';el('expensesMonth').textContent=money(monthly)+' EGP';const groups={};meta.expenses.forEach(x=>groups[x.category||'أخرى']=(groups[x.category||'أخرى']||0)+Number(x.amount||0));const cats=Object.entries(groups).sort((a,b)=>b[1]-a[1]);el('expenseCategories').innerHTML=cats.length?'<b>المصروفات حسب التصنيف</b>'+cats.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><b class="amount">${money(v)} EGP</b></div>`).join(''):'<div class="empty">سجّل أول مصروف لعرض التحليل.</div>';el('expenseList').innerHTML=meta.expenses.length?[...meta.expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(expenseRowHTML).join(''):'<div class="empty">لا توجد مصروفات مسجلة.</div>'}
 function renderHistory(){const count=meta.closedInvestments.length,pl=meta.closedInvestments.reduce((s,x)=>s+Number(x.realizedProfitLoss||0),0);el('closedCount').textContent=count;el('closedPL').textContent=money(pl)+' EGP';el('closedPL').className=pl>=0?'positive':'negative';el('closedList').innerHTML=count?[...meta.closedInvestments].sort((a,b)=>(b.closedDate||'').localeCompare(a.closedDate||'')).map(r=>`<div class="row"><div><b>${esc(r.assetName||r.name)}</b><small>إغلاق ${esc(r.closedDate||'')} · ${Number(r.closedQuantity||r.quantity||0)} وحدة مباعة</small><small>عدد عمليات البيع: ${(r.sales||[]).length}</small><small>${(r.sales||[]).map(x=>`${esc(x.date)} · بيع ${money(x.quantity)} × ${money(x.price)} · ${money(x.realizedProfitLoss)} جنيه`).join(' | ')}</small></div><b class="amount ${(r.realizedProfitLoss||0)>=0?'positive':'negative'}">${money(r.realizedProfitLoss||0)} EGP</b></div>`).join(''):'<div class="empty">لا توجد استثمارات مغلقة حتى الآن.</div>'}
 el('date').value=today();el('expenseDate').value=today();toggleFields();render();renderExpenses();renderHistory();
+initializeAuth();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
